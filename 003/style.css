@@ -1,0 +1,333 @@
+body, html {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background-color: #111; font-family: 'Press Start 2P', monospace;
+    overflow: hidden; color: white;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#game-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+#ui-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10;
+    pointer-events: none; display: flex; justify-content: center; align-items: center;
+}
+
+.menu-box, #tutorial-popup { pointer-events: auto; }
+
+.menu-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.85); 
+    border: 4px solid #fff;
+    padding: 40px; 
+    text-align: center; 
+    box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.5);
+    max-width: 650px;
+    width: 90%;
+    box-sizing: border-box;
+    z-index: 15;
+}
+
+/* Specific background opacity for Options & About popups */
+#options-modal, #about-modal {
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+/* GIF background applied specifically to Main Menu box */
+#main-menu {
+    background-image: url('../assets/menu_bg.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    z-index: 10;
+    max-width: 960px;
+    min-height: 440px;
+    padding: 65px 40px;
+    overflow: hidden;
+}
+
+/* --- HOME AVATAR & SPEECH BUBBLE (Desktop Layout) --- */
+#home-avatar-wrapper {
+    position: absolute;
+    bottom: 0;
+    right: 35px;
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 12;
+}
+
+#home-avatar-img {
+    width: 138px;
+    height: auto;
+    display: block;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 2px #ffcc00);
+}
+
+#home-speech-bubble {
+    position: absolute;
+    bottom: 105%;
+    right: -4px;
+    width: 303px;                          /* Max width; game.js shrinks it to fit each line */
+    min-height: 60px;
+    background-color: rgba(0, 0, 0, 0.92);
+    border: 3px solid #ffffff;
+    padding: 12px 26px 12px 14px;          /* Right side leaves room for the half-inside button */
+    box-sizing: border-box;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #ffffff;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.7);
+    z-index: 14;
+}
+
+/* Pixel speech bubble tail pointing toward the avatar on bottom-right (Desktop) */
+#home-speech-bubble::before {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    right: 54px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid #ffffff;
+    border-right: 10px solid transparent;
+    border-left: 10px solid transparent;
+}
+
+#home-speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    right: 57px;
+    width: 0;
+    height: 0;
+    border-top: 7px solid rgba(0, 0, 0, 0.92);
+    border-right: 7px solid transparent;
+    border-left: 7px solid transparent;
+}
+
+/* Wrapper ignores clicks; only the bubble and avatar are clickable */
+#home-speech-bubble, #home-avatar-img { pointer-events: auto; }
+#home-speech-bubble.is-invite, #home-avatar-img { cursor: pointer; }
+
+#home-speech-text { display: block; white-space: pre-line; } /* pre-line keeps \n breaks from HOME_SPEECH_LINES */
+
+#home-speech-next, #home-speech-restart {
+    /* Half inside / half outside the bubble's right edge */
+    position: absolute;
+    top: 50%;
+    right: -17px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1;
+    color: #ffd700;
+    border-color: #ffd700;
+}
+
+#home-speech-next { animation: nudgeNext 0.9s ease-in-out infinite; }
+#home-speech-restart svg { display: block; width: 13px; height: 13px; }
+
+/* Invisible padding keeps a ~44px touch target around the small button */
+#home-speech-next::after, #home-speech-restart::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+}
+
+#home-speech-next:hover, #home-speech-restart:hover { background-color: #ffd700; color: #222; }
+
+/* Call to action while the invite message is waiting for a click */
+#home-speech-bubble.is-invite {
+    border-color: #ffd700;
+    padding-right: 14px;                   /* No button in this state */
+    transform-origin: calc(100% - 64px) calc(100% + 10px); /* Sway around the tail tip */
+    animation: inviteSway 1.6s ease-in-out infinite, inviteGlow 1.6s ease-in-out infinite;
+}
+#home-speech-bubble.is-invite::before { border-top-color: #ffd700 !important; }
+#home-speech-bubble.is-invite:hover { animation-play-state: paused; }
+
+@keyframes inviteSway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg) translateY(-3px); }
+}
+
+@keyframes inviteGlow {
+    0%, 100% { box-shadow: 0 0 4px 0 rgba(255, 215, 0, 0.4); }
+    50% { box-shadow: 0 0 18px 5px rgba(255, 215, 0, 0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home-speech-bubble.is-invite, #home-speech-next { animation: none; }
+}
+
+@keyframes nudgeNext {
+    0%, 100% { transform: translate(0, -50%); }
+    50% { transform: translate(3px, -50%); }
+}
+
+/* Mobile & narrow windows (below ~1040px the bubble would cover the menu buttons): Extended bottom canvas, wider speech bubble, avatar sitting on exact bottom border */
+@media (max-width: 1040px) {
+    #main-menu {
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        min-height: 600px !important;          /* Generous vertical box height */
+        padding-top: 20px !important;
+        padding-bottom: 290px !important;      /* Massive safe space below ABOUT button */
+    }
+    #home-avatar-wrapper {
+        position: absolute;
+        bottom: -4px !important;               /* Sits exactly on the bottom border frame */
+        right: 15px !important;
+        left: auto !important;
+    }
+    #home-avatar-img {
+        width: 76px;
+    }
+    #home-speech-bubble {
+        position: absolute;
+        bottom: 105% !important;               /* Positioned cleanly above the avatar */
+        top: auto !important;
+        right: 10px !important;                /* Keeps the outer half of the button inside the menu frame */
+        left: auto !important;
+        width: min(284px, calc(90vw - 44px));
+        min-height: 56px;
+        font-size: 9px;
+        line-height: 1.5;
+        padding: 9px 23px 9px 11px;
+    }
+    #home-speech-bubble.is-invite {
+        padding-right: 11px;
+        transform-origin: calc(100% - 21px) calc(100% + 10px);
+    }
+    /* Point speech bubble tail down toward the avatar */
+    #home-speech-bubble::before {
+        bottom: -10px !important;
+        top: auto !important;
+        right: 13px !important;
+        left: auto !important;
+        border-top: 10px solid #ffffff !important;
+        border-bottom: none !important;
+        border-left: 8px solid transparent !important;
+        border-right: 8px solid transparent !important;
+    }
+    #home-speech-bubble::after {
+        bottom: -6px !important;
+        top: auto !important;
+        right: 15px !important;
+        left: auto !important;
+        border-top: 7px solid rgba(0, 0, 0, 0.92) !important;
+        border-bottom: none !important;
+        border-left: 6px solid transparent !important;
+        border-right: 6px solid transparent !important;
+    }
+}
+
+.node-modal p { font-size: 14px; line-height: 1.8; margin-bottom: 25px; }
+
+h1 { font-size: 24px; margin-bottom: 40px; line-height: 1.5; color: #ffd700; }
+h2 { font-size: 20px; margin-bottom: 30px; color: #ffd700; }
+
+.button-group { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+
+button {
+    font-family: 'Press Start 2P', monospace; font-size: 14px; padding: 15px 20px;
+    background-color: #222; color: white; border: 2px solid white;
+    cursor: pointer; transition: 0.2s; min-width: 250px; margin-top: 15px;
+}
+
+button:hover { background-color: #fff; color: #222; }
+
+/* Slow throbbing glow on PLAY to hint the main action */
+#btn-play { animation: playThrob 2.4s ease-in-out infinite; }
+#btn-play:hover { animation: none; }
+
+@keyframes playThrob {
+    0%, 100% { border-color: #ffffff; box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+    50% { border-color: #ffd700; box-shadow: 0 0 18px 4px rgba(255, 215, 0, 0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #btn-play { animation: none; border-color: #ffd700; }
+}
+
+/* Very small phones: compact menu so the longest speech line doesn't cover ABOUT */
+@media (max-width: 374px) {
+    #main-menu h1 { font-size: 18px; margin-bottom: 15px; }
+    #main-menu .button-group { gap: 5px; }
+}
+
+/* Keyboard key hint indicator inside close button */
+.btn-close .key-hint {
+    font-size: 10px;
+    color: #ffd700;
+    margin-left: 6px;
+    vertical-align: middle;
+    opacity: 0.9;
+}
+
+button:hover .key-hint {
+    color: #222;
+}
+
+#tutorial-popup {
+    position: absolute; bottom: 50px; background-color: rgba(0, 0, 0, 0.8);
+    border: 2px dashed #fff; padding: 20px; text-align: center;
+    font-size: 10px; line-height: 2;
+}
+
+.hidden { display: none !important; }
+
+/* --- BOTTOM-MIDDLE JOYSTICK (VISIBLE ONLY WHEN TOUCHING/MOVING) --- */
+#joystick-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.85);
+    width: 110px;
+    height: 110px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: none;
+    touch-action: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#joystick-container.visible {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+#joystick-thumb {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.35); /* Translucent white thumb */
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}

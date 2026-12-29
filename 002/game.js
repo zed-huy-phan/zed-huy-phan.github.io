@@ -45,54 +45,87 @@ function playInteractSFX() {
 });
 
 
-// --- 1.5 HOME SCREEN AVATAR SPEECH LOOP ---
+// --- 1.5 HOME SCREEN AVATAR SPEECH (CLICK TO READ) ---
+const HOME_SPEECH_INVITE = "Hi, welcome to my personal portfolio! Click me to interact, or click PLAY to start playing.";
 const HOME_SPEECH_LINES = [
     "Hello, I am Zed and welcome to my personal portfolio!",
     "While building this, I wanted a fresher, more creative way to represent my career in the game industry.",
     "So, I built this mini-game all by myself - a playable space where you can interact with objects in my room to learn more about who I am and explore the game products I’ve helped bring to life.",
-    "While I’ve made clean, traditional portfolios before, I decided it was time to break the mold and present my work in a truly unique way. Have fun exploring!"
+    "While I’ve made clean, traditional portfolios before, I decided it was time to break the mold and present my work in a truly unique way.\n\nHave fun exploring!"
 ];
 
-function startHomeSpeechLoop() {
+function setupHomeSpeech() {
+    const bubbleEl = document.getElementById('home-speech-bubble');
     const speechTextEl = document.getElementById('home-speech-text');
-    const menuEl = document.getElementById('main-menu');
-    if (!speechTextEl || !menuEl) return;
+    const nextBtn = document.getElementById('home-speech-next');
+    const restartBtn = document.getElementById('home-speech-restart');
+    const avatarEl = document.getElementById('home-avatar-img');
+    if (!bubbleEl || !speechTextEl || !nextBtn || !restartBtn || !avatarEl) return;
 
-    let lineIdx = 0;
-    let charIdx = 0;
+    let lineIdx = -1; // -1 = invite message, 0+ = index in HOME_SPEECH_LINES
 
-    function tickSpeech() {
-        // Pause typing progression while inside the room (main-menu hidden)
-        if (menuEl.classList.contains('hidden')) {
-            setTimeout(tickSpeech, 400);
-            return;
+    // Shrink the bubble to the narrowest width that doesn't add another line of text
+    function fitBubble() {
+        bubbleEl.style.width = '';
+        const fullWidth = bubbleEl.offsetWidth;
+        if (!fullWidth) return; // Main menu is hidden
+        const textHeight = speechTextEl.offsetHeight;
+        let low = 140;
+        let high = fullWidth;
+        while (high - low > 1) {
+            const mid = Math.floor((low + high) / 2);
+            bubbleEl.style.width = mid + 'px';
+            const fits = speechTextEl.offsetHeight <= textHeight && speechTextEl.scrollWidth <= speechTextEl.clientWidth;
+            if (fits) high = mid;
+            else low = mid;
         }
-
-        const currentLine = HOME_SPEECH_LINES[lineIdx];
-
-        if (charIdx < currentLine.length) {
-            speechTextEl.textContent = currentLine.slice(0, charIdx + 1);
-            charIdx++;
-            setTimeout(tickSpeech, 32); // Typewriter speed (ms per character)
-        } else {
-            // Hold completed line for reading, then advance to next line in loop
-            const holdTime = Math.max(2400, currentLine.length * 38);
-            setTimeout(() => {
-                charIdx = 0;
-                lineIdx = (lineIdx + 1) % HOME_SPEECH_LINES.length;
-                speechTextEl.textContent = '';
-                tickSpeech();
-            }, holdTime);
-        }
+        bubbleEl.style.width = high + 'px';
     }
 
-    tickSpeech();
+    function render() {
+        const isInvite = lineIdx === -1;
+        const isLastLine = lineIdx === HOME_SPEECH_LINES.length - 1;
+        speechTextEl.textContent = isInvite ? HOME_SPEECH_INVITE : HOME_SPEECH_LINES[lineIdx];
+        bubbleEl.classList.toggle('is-invite', isInvite);
+        nextBtn.classList.toggle('hidden', isInvite || isLastLine);
+        restartBtn.classList.toggle('hidden', !isLastLine);
+        fitBubble();
+    }
+
+    // Advancing past the last line returns to the invite message
+    function showNextLine() {
+        playClickSFX();
+        lineIdx = lineIdx === HOME_SPEECH_LINES.length - 1 ? -1 : lineIdx + 1;
+        render();
+    }
+
+    // stopPropagation keeps the bubble's own click handler from advancing twice
+    [nextBtn, restartBtn].forEach(btn => btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showNextLine();
+    }));
+    bubbleEl.addEventListener('click', () => {
+        if (lineIdx === -1) showNextLine();
+    });
+    avatarEl.addEventListener('click', showNextLine);
+    avatarEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            showNextLine();
+        }
+    });
+    window.addEventListener('resize', fitBubble);
+
+    render();
+    // Measure again once the pixel font has replaced the fallback font
+    if (document.fonts) document.fonts.ready.then(fitBubble);
+    window.addEventListener('load', fitBubble);
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startHomeSpeechLoop);
+    document.addEventListener('DOMContentLoaded', setupHomeSpeech);
 } else {
-    startHomeSpeechLoop();
+    setupHomeSpeech();
 }
 
 
@@ -1144,6 +1177,24 @@ const ANIMATED_ASSETS = {
     'tv': { count: 20, fps: 12 }
 };
 
+// Objects that keep shaking and glowing to invite a click
+// area = visible bounds of the object on the 1071x960 canvas, so all of it can be clicked
+const SHAKE_DISTANCE = 2;    // px to each side
+const SHAKE_STEP = 1200;     // ms from one object's burst to the next object's
+const SHAKE_GLOW_TIME = 1000; // ms the yellow glow stays on per burst
+// They take turns in this order, then start over
+const SHAKE_HINTS = [
+    { nodeId: 'modal-game', keys: ['tv'], area: { x: 102, y: 266, w: 228, h: 288 } },
+    { nodeId: 'modal-work', keys: ['monitor', 'laptop', 'keyboard'], area: { x: 742, y: 342, w: 192, h: 180 } },
+    { nodeId: 'modal-edu', keys: ['book'], area: { x: 580, y: 258, w: 130, h: 114 } }
+];
+
+function findShakeHintAt(pointer) {
+    return SHAKE_HINTS.find(({ area }) =>
+        pointer.x >= area.x && pointer.x <= area.x + area.w &&
+        pointer.y >= area.y && pointer.y <= area.y + area.h
+    );
+}
 // Player Character Spritesheet Config (360x360 with 4x4 grid = 90x90 per frame)
 const PLAYER_SHEETS = {
     'se': 'CloakCharacter_315.png',
@@ -1154,11 +1205,10 @@ const PLAYER_SHEETS = {
 };
 
 function preload() {
-    // 1. Preload Audio Assets, In-Game HUD Icons & Arrow Indicator
+    // 1. Preload Audio Assets, In-Game HUD Icons
     this.load.audio('flying_sfx', '../assets/flying_sfx.mp3');
     this.load.image('home_icon', '../assets/home.png');
     this.load.image('setting_icon', '../assets/setting.png');
-    this.load.image('tv_arrow', '../assets/arrow.png');
 
     // 2. Preload room visual assets
     RENDER_ORDER.forEach(key => {
@@ -1196,49 +1246,35 @@ function create() {
         this.visualSprites[key] = sprite;
     });
 
-    // 2.5 TV INTERACTION INDICATOR (1/4 SCALE ARROW + SEPARATED TEXT ON TOP + WIDER & 10% FASTER BOBBING)
-    const arrowTex = this.textures.get('tv_arrow').getSourceImage();
-    const isFullCanvasArrow = arrowTex && arrowTex.width > 300;
-    const arrowX = 185;
-    const arrowY = 235;
-
-    this.tvArrow = this.add.sprite(arrowX, arrowY, 'tv_arrow')
-        .setOrigin(0.5, 0.5)
-        .setScale(0.25) // 1/4 of original size
-        .setDepth(1500);
-
-    // If arrow.png was exported on a full 1071x960 canvas, pivot around its visual center above the TV
-    if (isFullCanvasArrow) {
-        this.tvArrow.setOrigin(185 / arrowTex.width, 200 / arrowTex.height);
-    }
-
-    // Calculate scaled arrow height so the text box sits cleanly on top with clear separation space
-    const scaledArrowHeight = (arrowTex && !isFullCanvasArrow) ? arrowTex.height * 0.25 : 65;
-    const separationGap = 18;
-    const labelY = arrowY - (scaledArrowHeight / 2) - separationGap;
-
-    this.tvHelpText = this.add.text(arrowX, labelY, 'Interact to see my\ngame product portfolio', {
-        fontFamily: '"Press Start 2P", monospace',
-        fontSize: '9px',
-        fill: '#ffcc00',
-        backgroundColor: 'rgba(0, 0, 0, 0.85)',
-        align: 'center',
-        lineSpacing: 5,
-        padding: { x: 8, y: 6 }
-    })
-    .setOrigin(0.5, 1) // Bottom-centered so separation gap above arrow stays exact
-    .setDepth(1501);
-
-    // Wider up-and-down idling range (-=22px instead of 10px) and 10% faster (585ms instead of 650ms)
-    this.tweens.add({
-        targets: [this.tvArrow, this.tvHelpText],
-        y: '-=22',
-        duration: 585,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.easeInOut'
+    // 2.5 SHAKE HINTS: short shake bursts on the objects we want visitors to open first
+    SHAKE_HINTS.forEach((hint, index) => {
+        const sprites = hint.keys.map(key => this.visualSprites[key]);
+        const setGlow = (active) => sprites.forEach(sprite => {
+            if (sprite.glowFx) sprite.glowFx.setActive(active);
+        });
+        const shake = () => {
+            if (isMenuOpen || this.isInteracting) return; // Pause only while a popup is open
+            setGlow(true);
+            this.time.delayedCall(SHAKE_GLOW_TIME, () => {
+                // Keep the glow if the player is now standing next to this object
+                const isNearby = this.activeNode && this.activeNode.keys.includes(hint.keys[0]);
+                if (!isNearby) setGlow(false);
+            });
+            this.tweens.add({
+                targets: sprites,
+                x: { from: -SHAKE_DISTANCE, to: SHAKE_DISTANCE },
+                duration: 60,
+                yoyo: true,
+                repeat: 4,
+                ease: 'Sine.easeInOut',
+                onComplete: () => sprites.forEach(sprite => sprite.setX(0))
+            });
+        };
+        this.time.delayedCall(800 + index * SHAKE_STEP, () => {
+            shake();
+            this.time.addEvent({ delay: SHAKE_HINTS.length * SHAKE_STEP, loop: true, callback: shake });
+        });
     });
-
     // 3. HUD BUTTON SPRITES (AUTO-DETECT FULL CANVAS VS CROPPED ICON PNG)
     const setTex = this.textures.get('setting_icon').getSourceImage();
     const homeTex = this.textures.get('home_icon').getSourceImage();
@@ -1537,7 +1573,7 @@ function create() {
             this.homeIcon.glowFx.setActive(overHome);
         }
 
-        if (overSetting || overHome) {
+        if (overSetting || overHome || findShakeHintAt(pointer)) {
             if (this.game && this.game.canvas) this.game.canvas.style.cursor = 'pointer';
         } else {
             if (this.game && this.game.canvas) this.game.canvas.style.cursor = 'default';
@@ -1566,6 +1602,11 @@ function create() {
             );
         });
 
+        // The hinted objects are clickable over their whole visible area
+        if (!tappedNode) {
+            const hint = findShakeHintAt(pointer);
+            if (hint) tappedNode = this.nodes.find(node => node.id === hint.nodeId);
+        }
         if (tappedNode) {
             this.triggerModal(tappedNode);
             return;

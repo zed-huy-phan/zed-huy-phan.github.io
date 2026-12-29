@@ -21,12 +21,19 @@
                 <button id="btn-about">ABOUT</button>
             </div>
 
-            <!-- Home Avatar & Upper-Right Looping Speech Bubble -->
+            <!-- Home Avatar & Click-to-Read Speech Bubble -->
             <div id="home-avatar-wrapper">
-                <div id="home-speech-bubble">
-                    <span id="home-speech-text"></span><span class="speech-cursor">▌</span>
+                <div id="home-speech-bubble" class="is-invite">
+                    <span id="home-speech-text" aria-live="polite"></span>
+                    <button id="home-speech-next" class="hidden" aria-label="Next message">&gt;</button>
+                    <button id="home-speech-restart" class="hidden" aria-label="Restart conversation" title="Restart">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                            <path d="M19.5 14a8 8 0 1 1-2-7.5L20 9"/>
+                            <path d="M20.5 3v6.5H14"/>
+                        </svg>
+                    </button>
                 </div>
-                <img src="../assets/me_in_home.png" alt="Zed Avatar" id="home-avatar-img">
+                <img src="../assets/me_in_home.png" alt="Talk to Zed" id="home-avatar-img" role="button" tabindex="0">
             </div>
         </div>
 
