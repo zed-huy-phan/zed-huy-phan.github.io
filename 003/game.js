@@ -525,12 +525,11 @@ function setupNodeModals() {
             <p>• Coordinate cross-functional squads via Agile/Jira workflows; run daily tracking and dependency management across both studios to keep the board accurate and eliminate timezone handoff delays.</p>
             <p>• Control scope and change requests before commitment, assessing timeline/effort impacts; delivering daily updates and weekly status reports to studio leadership.</p>
             <p>• Support discipline leads in owning feature delivery, testing and clearing daily blockers.</p>
-            <p>• Combine Looker telemetry, SensorTower competitor benchmarks and player research to prioritize events and content.</p>
             <div class="modal-gallery">
                 <img src="../assets/document/gameloft_1.png" alt="Gameloft Showcase">
             </div>
             <hr class="exp-divider">
-            <p class="exp-head"><strong class="exp-title">LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
+            <p class="exp-head"><strong class="exp-title">LEAD PROJECT MANAGER, PRODUCER</strong> | 05/2022 – 11/2025<br>
             <span class="exp-company">Sky Mavis</span> | developer of Axie Infinity | Hybrid</p>
             <p>• Led a PM team, including 2 junior PMs, overseeing end-to-end delivery for a portfolio of 10+ game products and initiatives under the Axie Infinity IP, spanning a 35-person in-house, cross-functional team (Design, 2D Art, 3D, Animation & Rigging, VFX & Tech Art, Unity Engineering, QA).</p>
             <p>• Directly owned 2 flagship titles - Axie Infinity: Homeland (pre-production through global 1.0 launch and 4 major post-launch updates) and Axie Infinity: Origins (12-month roadmap through 1.0 launch) - while mentoring junior PMs to execute smaller titles, features, and promotional assets under the IP on schedule.</p>
@@ -545,14 +544,12 @@ function setupNodeModals() {
             </div>
             <hr class="exp-divider">
             <p class="exp-head"><strong class="exp-title">PRODUCER</strong> | 01/2019 – 05/2022<br>
-            <span class="exp-company">Sparx, a Virtuos Studio</span> | AAA co-development studio | Hybrid</p>
+            <span class="exp-company">Sparx</span> | a Virtuos Studio, AAA co-development studio | Hybrid</p>
             <p>• Managed Waterfall and milestone-driven art pipeline delivery for external AAA clients, including The Quarry (Supermassive Games), CORE (Manticore Games), XCOM Legends (Chimera Games), Clash of Beasts (Ubisoft) and Century: Age of Ashes (Playwing).</p>
             <p>• Coordinated cross-functional production teams (3D Modeling, Rigging & Animation, Tech Art / Unreal Engine 4) from asset kickoff through final integration, managing handoffs to eliminate bottlenecks.</p>
             <p>• Collaborated with discipline leads on estimation and headcount forecasting against client milestones; monitored scope change by negotiating schedule and effort impacts prior to accepting changes.</p>
             <p>• Owned client deliveries - verifying updates across version-control and delivery platforms, managing feedback loops with discipline leads for timely fixes, and flagging technical blockers (e.g., UE4 integration, console memory limits) early for non-technical stakeholders.</p>
-            <p>• Directed 30+ artists and leads across up to 3 concurrent AAA projects, forecasting headcount and capacity against overlapping milestones to achieve 90%+ on-time delivery.</p>
-            <p>• Led client-facing milestone reviews: defined acceptance criteria, verified builds in Perforce, flagged console memory risks early, and kept 95% of assets within an average of 2 feedback rounds.</p>
-            <p>• Achieved "Best Performing Producer Award" of 2021.</p>
+            <p>• Achieved "Best Performing Producer Award" in 2021; maintained 90%+ on-time delivery and 95% assets within an average of 2 feedback rounds.</p>
             <div class="modal-gallery">
                 <img src="../assets/document/sparx_1.png" alt="Sparx Showcase 1">
                 <img src="../assets/document/sparx_2.png" alt="Sparx Showcase 2">
@@ -769,12 +766,6 @@ function setupNodeModals() {
                     <p><strong>SEEDWORLD </strong>(2025, contract, Unreal Engine 5) | PC | Survival game, unreleased</p>
                     <p>• Producer, UE5 workflow setup and playtest build</p>
                     <p>• Studio closed due to funding before release</p>
-                </div>
-            </div>
-            <div class="node-card">
-                <img src="../assets/document/greenbird_0b.png" alt="Unannounced Indie Project" class="node-card-img">
-                <div class="node-card-text">
-                    <p><strong>Unannounced roguelite RPG</strong> (2026–Present, pre-production)</p>
                 </div>
             </div>
         </div>
