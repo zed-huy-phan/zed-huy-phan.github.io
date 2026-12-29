@@ -185,7 +185,7 @@ modalStyleTag.innerHTML = `
     }
     .node-card-text p {
         margin: 0 0 10px 0 !important;
-        line-height: 1.4 !important;
+        line-height: 1.8 !important;
     }
     .node-card-text p:last-child {
         margin-bottom: 0 !important;
@@ -286,7 +286,7 @@ modalStyleTag.innerHTML = `
         .node-card {
             flex-direction: column !important;
             align-items: center !important;
-            text-align: center !important;
+            text-align: left !important;
             gap: 10px !important;
             padding: 8px !important;
         }
@@ -299,7 +299,7 @@ modalStyleTag.innerHTML = `
         }
         .node-card-text {
             width: 100% !important;
-            text-align: center !important;
+            text-align: left !important;
             font-size: 11px !important;
         }
 
@@ -433,8 +433,8 @@ function setupNodeModals() {
     forceUpdateModalContent('modal-work', `
         <h2>WORK EXPERIENCE</h2>
         <div class="modal-scroll-body">
-            <p><strong>SENIOR PROJECT MANAGER, Live-Ops Production</strong> | 04/2026 – Present<br>
-            <em>Gameloft, global mobile and console game publisher | Hybrid</em></p>
+            <p class="exp-head"><strong class="exp-title">SENIOR PROJECT MANAGER, Live-Ops Production</strong> | 04/2026 – Present<br>
+            <span class="exp-company">Gameloft</span>, global mobile and console game publisher | Hybrid</p>
             <p>• Produce live-ops content for Asphalt Legends, including cosmetics and promotional assets, with the Saigon team and Barcelona co-dev to keep the live-ops roadmap on cadence.</p>
             <p>• Align Agile/Jira workflows and dependency tracking across Barcelona and Saigon studios to reduce cross-timezone handoff delays.</p>
             <p>• Deliver weekly status to studio leadership on progress, resource allocation and live-ops risks.</p>
@@ -442,18 +442,18 @@ function setupNodeModals() {
             <div class="modal-gallery">
                 <img src="../assets/document/gameloft_1.png" alt="Gameloft Showcase">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>PRODUCER (Concurrent Contract)</strong> | 09/2025 – 11/2025<br>
-            <em>Seedworld Studios, survival game developer (Unreal Engine 5) | Remote</em></p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-title">PRODUCER (Concurrent Contract)</strong> | 09/2025 – 11/2025<br>
+            <span class="exp-company">Seedworld Studios</span>, survival game developer (Unreal Engine 5) | Remote</p>
             <p>• Set up workflows between Design, 3D Art and Tech Art to speed up UE5 integration in a 3-month engagement.</p>
             <p>• Drove production sprints to a public playtest build on Epic Games Store before the studio closed due to funding.</p>
             <div class="modal-gallery">
                 <img src="../assets/document/seedworld_1.png" alt="Seedworld Showcase 1">
                 <img src="../assets/document/seedworld_2.gif" alt="Seedworld Showcase 2">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
-            <em>Sky Mavis, developer of Axie Infinity | Hybrid</em></p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-title">LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
+            <span class="exp-company">Sky Mavis</span>, developer of Axie Infinity | Hybrid</p>
             <p>• Led and mentored associate producers, and aligned discipline leads across Design, Art and Engineering, on a Homeland team.</p>
             <p>• Produced Axie Infinity: Homeland from pre-production through Early Access to a simultaneous global 1.0 launch, then produced 4 major post-launch content updates informed by telemetry; coordinated QA, localization and audio vendors.</p>
             <p>• Co-built the 12-month production roadmap for Axie Infinity: Origins and scoped requirements for 2 co-dev studios (animation, audio) through 1.0 launch.</p>
@@ -465,9 +465,9 @@ function setupNodeModals() {
                 <img src="../assets/document/skymavis_3.png" alt="Sky Mavis Showcase 3">
                 <img src="../assets/document/skymavis_4.png" alt="Sky Mavis Showcase 4">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>PRODUCER</strong> | 01/2019 – 05/2022<br>
-            <em>Sparx - a Virtuos Studio, AAA co-development studio | Hybrid</em></p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-title">PRODUCER</strong> | 01/2019 – 05/2022<br>
+            <span class="exp-company">Sparx - a Virtuos Studio</span>, AAA co-development studio | Hybrid</p>
             <p>• Managed external delivery of the art pipeline for AAA clients, including The Quarry (Supermassive Games), CORE (Manticore Games), XCOM Legends (Chimera Games), Clash of Beasts (Ubisoft) and Century: Age of Ashes (Playwing).</p>
             <p>• Set acceptance criteria and quality checks with clients; verified deliveries in Perforce against milestone requirements and flagged console memory risks early.</p>
             <p>• Forecasted headcount across Tech Art and 3D Character teams against client milestones.</p>
@@ -476,9 +476,10 @@ function setupNodeModals() {
                 <img src="../assets/document/sparx_2.png" alt="Sparx Showcase 2">
                 <img src="../assets/document/sparx_3.png" alt="Sparx Showcase 3">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>Early career (non-game project management)</strong><br>
-            <strong>LG Corp, PROJECT MANAGER</strong> (02/2018 – 01/2019) | <strong>Vegetexco, PROJECT COORDINATOR</strong> (01/2017 – 12/2017)</p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-company">Early career (non-game project management)</strong></p>
+            <p>• <span class="exp-company">LG Corp</span>, <strong class="exp-title">PROJECT MANAGER</strong> (02/2018 – 01/2019)</p>
+            <p>• <span class="exp-company">Vegetexco</span>, <strong class="exp-title">PROJECT COORDINATOR</strong> (01/2017 – 12/2017)</p>
         </div>
         <button class="btn-close">Close / [ESC]</button>
     `);
@@ -490,73 +491,93 @@ function setupNodeModals() {
             <div class="node-card">
                 <img src="../assets/document/asphaltlegends.png" alt="Asphalt Legends Unite" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>ASPHALT LEGENDS (2026)</strong> | PS4/PS5, Xbox One/Series, Switch, PC, Mobile<br>
-                    <em>PRODUCER, live-ops | 20+ internal (Saigon), co-dev with Gameloft Barcelona</em></p>
+                    <p><strong>ASPHALT LEGENDS (2026)</strong> | PS4/PS5, Xbox One/Series, Switch, PC, Mobile</p>
+                    <p>• PRODUCER, live-ops | 20+ internal (Saigon), co-dev with Gameloft Barcelona</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/duetmonsters.png" alt="Duet Monsters" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>DUET MONSTERS (2024)</strong> | PC, Mobile | Licensed IP<br>
-                    <em>EXTERNAL DEVELOPMENT PRODUCER, co-dev production | Co-dev oversight, SOW negotiation with Legal/BizDev</em></p>
+                    <p><strong>DUET MONSTERS (2024)</strong> | PC, Mobile | Licensed IP</p>
+                    <p>• EXTERNAL DEVELOPMENT PRODUCER, co-dev production | Co-dev oversight, SOW negotiation with Legal/BizDev</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/homeland.png" alt="Axie Infinity: Homeland" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>AXIE INFINITY: HOMELAND (2023)</strong> | PC (Early Access → 1.0)<br>
-                    <em>LEAD PRODUCER, pre-production through live support | 35+ internal, plus external QA, localization and audio vendors</em></p>
+                    <p><strong>AXIE INFINITY: HOMELAND (2023)</strong> | PC (Early Access → 1.0)</p>
+                    <p>• LEAD PRODUCER, pre-production through live support | 35+ internal, plus external QA, localization and audio vendors</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/origins.png" alt="Axie Infinity: Origins" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>AXIE INFINITY: ORIGINS (2022)</strong> | PC, Mobile<br>
-                    <em>PRODUCER, roadmap through 1.0 launch | 25+ internal, 2 co-dev studios (animation, audio)</em></p>
+                    <p><strong>AXIE INFINITY: ORIGINS (2022)</strong> | PC, Mobile</p>
+                    <p>• PRODUCER, roadmap through 1.0 launch | 25+ internal, 2 co-dev studios (animation, audio)</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/thequarry.png" alt="The Quarry" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>THE QUARRY (2022)</strong> | PS4/PS5, Xbox One/Series, PC<br>
-                    <em>PRODUCER (AAA co-dev), art pipeline delivery | 10-person Tech Art and 3D Character team</em></p>
+                    <p><strong>THE QUARRY (2022)</strong> | PS4/PS5, Xbox One/Series, PC</p>
+                    <p>• PRODUCER (AAA co-dev), art pipeline delivery | 10-person Tech Art and 3D Character team</p>
                 </div>
             </div>
             <div class="node-card" style="display: block;">
                 <div class="node-card-text" style="margin-bottom: 8px;">
-                    <p style="margin: 0 !important;">• <strong>ADDITIONAL AAA CO-DEV TITLES</strong><br><em>(Sparx, art pipeline delivery)</em></p>
+                    <p style="margin: 0 !important;"><strong>ADDITIONAL AAA CO-DEV TITLES</strong><br>(Sparx, art pipeline delivery)</p>
                 </div>
                 <div class="game-grid-4col">
                     <div class="game-item">
                         <img src="../assets/document/core.png" alt="CORE by Manticore Games">
-                        <span>CORE by Manticore Games</span>
+                        <div class="game-info">
+                            <strong>CORE</strong>
+                            <ul>
+                                <li>by Manticore Games</li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="game-item">
                         <img src="../assets/document/xcomlegends.png" alt="XCOM LEGENDS by Chimera Games">
-                        <span>XCOM LEGENDS by Chimera Games</span>
+                        <div class="game-info">
+                            <strong>XCOM LEGENDS</strong>
+                            <ul>
+                                <li>by Chimera Games</li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="game-item">
                         <img src="../assets/document/clashofbeasts.png" alt="CLASH OF BEAST by Ubisoft">
-                        <span>CLASH OF BEAST by Ubisoft</span>
+                        <div class="game-info">
+                            <strong>CLASH OF BEAST</strong>
+                            <ul>
+                                <li>by Ubisoft</li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="game-item">
                         <img src="../assets/document/century.png" alt="CENTURY: AGE OF ASHES by Playwing LTD">
-                        <span>CENTURY: AGE OF ASHES by Playwing LTD</span>
+                        <div class="game-info">
+                            <strong>CENTURY: AGE OF ASHES</strong>
+                            <ul>
+                                <li>by Playwing LTD</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/seedworld_1.png" alt="Unreleased Project: Seedworld" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>UNRELEASED PROJECT: SEEDWORLD (2025)</strong> | PC, UE5 survival game<br>
-                    <em>Producer, UE5 workflow setup and playtest build | Studio closed due to funding before release.</em></p>
+                    <p><strong>UNRELEASED PROJECT: SEEDWORLD (2025)</strong> | PC, UE5 survival game</p>
+                    <p>• Producer, UE5 workflow setup and playtest build | Studio closed due to funding before release.</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/greenbird_0b.png" alt="Unannounced Indie Project" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>UNANNOUNCED INDIE PROJECT (2026 - Present)</strong> | Roguelite RPG<br>
-                    <em>Producer and systems designer, pre-production</em></p>
+                    <p><strong>UNANNOUNCED INDIE PROJECT (2026 - Present)</strong> | Roguelite RPG</p>
+                    <p>• Producer and systems designer, pre-production</p>
                 </div>
             </div>
         </div>
@@ -620,7 +641,7 @@ function setupNodeModals() {
                 <img src="../assets/document/bong_thumbnail.png" alt="Bông Thumbnail" class="node-card-img">
                 <div class="node-card-text">
                     <p>Meet Bông, my 5-year-old tiny cotton ball! She is a Bichon Frise and Shih Tzu mix and a content creator that has +10k follower on TikTok (account run by her mama lol).</p>
-                    <p>You can check her out at: <a href="https://www.tiktok.com/@conbongbao" target="_blank" rel="noopener noreferrer" style="color: #4af; text-decoration: underline; word-break: break-all;">https://www.tiktok.com/@conbongbao</a>.</p>
+                    <p>You can check her out at: <a href="https://www.tiktok.com/@conbongbao" target="_blank" rel="noopener noreferrer" style="color: #ffd700; text-decoration: underline; word-break: break-all;">https://www.tiktok.com/@conbongbao</a>.</p>
                     <p>Please drop a follow if you think she's cute! Thank you!</p>
                 </div>
             </div>

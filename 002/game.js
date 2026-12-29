@@ -371,7 +371,7 @@ modalStyleTag.innerHTML = `
         .node-card {
             flex-direction: column !important;
             align-items: center !important;
-            text-align: center !important;
+            text-align: left !important;
             gap: 10px !important;
             padding: 8px !important;
         }
@@ -384,7 +384,7 @@ modalStyleTag.innerHTML = `
         }
         .node-card-text {
             width: 100% !important;
-            text-align: center !important;
+            text-align: left !important;
             font-size: 11px !important;
         }
 
@@ -515,8 +515,8 @@ function setupNodeModals() {
     forceUpdateModalContent('modal-work', `
         <h2>WORK EXPERIENCE</h2>
         <div class="modal-scroll-body">
-            <p><strong>SENIOR PROJECT MANAGER, Live-Ops Production</strong> | 04/2026 – Present<br>
-            <span>Gameloft - Global mobile and console game publisher</span></p>
+            <p class="exp-head"><strong class="exp-title">SENIOR PROJECT MANAGER, Live-Ops Production</strong> | 04/2026 – Present<br>
+            <span class="exp-company">Gameloft</span> - Global mobile and console game publisher</p>
             <p>• Own the live-ops roadmap for Asphalt Legends, coordinating content and art delivery between Saigon and Barcelona to keep a high-frequency release cadence.</p>
             <p>• Combine Looker telemetry, SensorTower competitor benchmarks and player research to prioritize events and content.</p>
             <p>• Standardized Agile/Jira workflows and cross-studio dependency tracking to remove time-zone handoff bottlenecks.</p>
@@ -524,9 +524,9 @@ function setupNodeModals() {
             <div class="modal-gallery">
                 <img src="../assets/document/gameloft_1.png" alt="Gameloft Showcase">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
-            <span>Sky Mavis - Vietnam’s Tech Unicorn & Creator of Axie Infinity Games</span></p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-title">LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
+            <span class="exp-company">Sky Mavis</span> - Vietnam’s Tech Unicorn & Creator of Axie Infinity Games</p>
             <p>• Led and mentored 2 associate producers, and aligned discipline leads across Design, Art and Engineering, on a 35-person Homeland team.</p>
             <p>• Shaped core player experience and product vision alongside Design and Executives leads - defining target audiences, value propositions, and go-to-market positioning to balance player engagement with commercial goals. </p>
             <p>• Produced Axie Infinity: Homeland from pre-production through Early Access to a simultaneous global 1.0 launch, then produced 4 major post-launch content updates informed by telemetry; coordinated QA, localization and audio vendors.</p>
@@ -539,9 +539,9 @@ function setupNodeModals() {
                 <img src="../assets/document/skymavis_3.png" alt="Sky Mavis Showcase 3">
                 <img src="../assets/document/skymavis_4.png" alt="Sky Mavis Showcase 4">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>PRODUCER</strong> | 01/2019 – 05/2022<br>
-            <span>Sparx - A Virtuos Studio - AAA co-development studio </span></p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-title">PRODUCER</strong> | 01/2019 – 05/2022<br>
+            <span class="exp-company">Sparx - A Virtuos Studio</span> - AAA co-development studio </p>
             <p>• Managed end-to-end external art pipeline delivery (concept, 3D character, animation, VFX, tech art) for 5+ AAA titles across US, European, and APAC clients, including The Quarry, CORE, XCOM Legends, Clash of Beasts, and Century: Age of Ashes.</p>
             <p>• Directed 30+ artists and leads across up to 3 concurrent AAA projects, forecasting headcount and capacity against overlapping milestones to achieve 90%+ on-time delivery.</p>
             <p>• Led client-facing milestone reviews: defined acceptance criteria, verified builds in Perforce, flagged console memory risks early, and kept 95% of assets within an average of 2 feedback rounds.</p>
@@ -552,9 +552,10 @@ function setupNodeModals() {
                 <img src="../assets/document/sparx_2.png" alt="Sparx Showcase 2">
                 <img src="../assets/document/sparx_3.png" alt="Sparx Showcase 3">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>Early career (non-game project management)</strong><br>
-            <strong>LG Corp, PROJECT MANAGER</strong> (02/2018 – 01/2019) | <strong>Vegetexco, PROJECT COORDINATOR</strong> (01/2017 – 12/2017)</p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-company">Early career (non-game project management)</strong></p>
+            <p>• <span class="exp-company">LG Corp</span>, <strong class="exp-title">PROJECT MANAGER</strong> (02/2018 – 01/2019)</p>
+            <p>• <span class="exp-company">Vegetexco</span>, <strong class="exp-title">PROJECT COORDINATOR</strong> (01/2017 – 12/2017)</p>
         </div>
         <button class="btn-close">Close / [ESC]</button>
     `);
@@ -566,50 +567,134 @@ function setupNodeModals() {
             <div class="node-card">
                 <img src="../assets/document/homeland.png" alt="Axie Infinity: Homeland" class="node-card-img">
                 <div class="node-card-text">
-                    <p><strong>AXIE INFINITY: HOMELAND </strong>(2023 - 2025, Unity) | PC (Early Access → 1.0) | Base-building and crafting sim<br>
-                    <span>• Lead Producer, pre-production through live support | 35+ internal, plus external QA, localization and audio vendors<br>
-                    • 0-to-1 Product Execution: Drove full-lifecycle production from pre-production through Early Access to global 1.0 launch, establishing core gameplay pipelines and production milestones<br>
-                    • Live-Ops & Retention Impact: Produced 4 major post-launch content updates informed by player telemetry, sustaining 20% D7 and 8% D30 retention while reaching a peak of 50K DAU<br>
-                    • <a href="https://hub.skymavis.com/games/homeland" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a> | +500k users all time</span></p>
+                    <p><strong>AXIE INFINITY: HOMELAND </strong>(2023 - 2025, Unity) | PC (Early Access → 1.0) | Base-building and crafting sim</p>
+                    <p>• Lead Producer, pre-production through live support | 35+ internal, plus external QA, localization and audio vendors</p>
+                    <p>• 0-to-1 Product Execution: Drove full-lifecycle production from pre-production through Early Access to global 1.0 launch, establishing core gameplay pipelines and production milestones</p>
+                    <p>• Live-Ops & Retention Impact: Produced 4 major post-launch content updates informed by player telemetry, sustaining 20% D7 and 8% D30 retention while reaching a peak of 50K DAU</p>
+                    <p>• <a href="https://hub.skymavis.com/games/homeland" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a> | +500k users all time</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/origins.png" alt="Axie Infinity: Origins" class="node-card-img">
                 <div class="node-card-text">
-                    <p><strong>AXIE INFINITY: ORIGINS </strong>(2022 - 2023, Unity) | PC, Mobile | Turn-based card battler<br>
-                    <span>• Producer, roadmap through 1.0 launch | 25+ internal, 2 co-dev studios (animation, audio)<br>
-                    • End-to-End Delivery: Drove full-lifecycle production from pre-production through 1.0 launch and live operations up to Official Season 13<br>
-                    • Product & Systems Iteration: Analyzed player feedback and telemetry to identify bottlenecks in early crafting progression; collaborated with Design to rebalance crafting recipes, improving D7 retention by 5%<br>
-                    • <a href="https://apps.apple.com/id/app/axie-infinity-origins/id6445878116" target="_blank" rel="noopener noreferrer">App Store</a> | <a href="https://play.google.com/store/apps/details?id=com.axieinfinity.mystic&hl=en" target="_blank" rel="noopener noreferrer">Google Play</a> | <a href="https://hub.skymavis.com/games/origins?from=%2Fgames&name=Browse+Games&filter=q%253Dorigins" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a> | +2M users all time</span></p>
+                    <p><strong>AXIE INFINITY: ORIGINS </strong>(2022 - 2023, Unity) | PC, Mobile | Turn-based card battler</p>
+                    <p>• Producer, roadmap through 1.0 launch | 25+ internal, 2 co-dev studios (animation, audio)</p>
+                    <p>• End-to-End Delivery: Drove full-lifecycle production from pre-production through 1.0 launch and live operations up to Official Season 13</p>
+                    <p>• Product & Systems Iteration: Analyzed player feedback and telemetry to identify bottlenecks in early crafting progression; collaborated with Design to rebalance crafting recipes, improving D7 retention by 5%</p>
+                    <p>• <a href="https://apps.apple.com/id/app/axie-infinity-origins/id6445878116" target="_blank" rel="noopener noreferrer">App Store</a> | <a href="https://play.google.com/store/apps/details?id=com.axieinfinity.mystic&hl=en" target="_blank" rel="noopener noreferrer">Google Play</a> | <a href="https://hub.skymavis.com/games/origins?from=%2Fgames&name=Browse+Games&filter=q%253Dorigins" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a> | +2M users all time</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/duetmonsters.png" alt="Duet Monsters" class="node-card-img">
                 <div class="node-card-text">
-                    <p><strong>DUET MONSTERS </strong>(2024, Unity) | PC, Mobile | Rhythm game, licensed IP<br>
-                    <span>• External Development Producer, co-dev production | Co-dev oversight, SOW negotiation with Legal/BizDev<br>
-                    • Commercial & IP Governance: Negotiated 6-month SOWs, milestone payment structures, and IP compliance guidelines with Legal/BizDev, reducing external asset budget by 8% while maintaining strict IP quality standards<br>
-                    • <a href="https://blog.axieinfinity.com/p/duet-monsters-is-live" target="_blank" rel="noopener noreferrer">Release Article</a> | +200k downloads all platforms</span></p>
+                    <p><strong>DUET MONSTERS </strong>(2024, Unity) | PC, Mobile | Rhythm game, licensed IP</p>
+                    <p>• External Development Producer, co-dev production | Co-dev oversight, SOW negotiation with Legal/BizDev</p>
+                    <p>• Commercial & IP Governance: Negotiated 6-month SOWs, milestone payment structures, and IP compliance guidelines with Legal/BizDev, reducing external asset budget by 8% while maintaining strict IP quality standards</p>
+                    <p>• <a href="https://blog.axieinfinity.com/p/duet-monsters-is-live" target="_blank" rel="noopener noreferrer">Release Article</a> | +200k downloads all platforms</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/asphaltlegends.png" alt="Asphalt Legends Unite" class="node-card-img">
                 <div class="node-card-text">
-                    <p><strong>ASPHALT LEGENDS </strong>(2026 - Present, proprietary engine) | PS4/PS5, Xbox One/Series, Switch, PC, Mobile | Arcade racing, live service<br>
-                    <span>• Producer, live-ops | 20+ internal (Saigon), co-dev with Gameloft Barcelona<br>
-                    • Cross-Studio Live-Ops Ownership: Own the live-ops content roadmap and release cadence across distributed timezones, aligning Saigon production teams with Barcelona core development to eliminate handoff bottlenecks<br>
-                    • Data-Informed Event Prioritization: Leveraged player analytics and competitor benchmarking to prioritize the Bugatti live event, driving ~20% total player event participation<br>
-                    • +3M downloads on Steam</span></p>
+                    <p><strong>ASPHALT LEGENDS </strong>(2026 - Present, proprietary engine) | PS4/PS5, Xbox One/Series, Switch, PC, Mobile | Arcade racing, live service</p>
+                    <p>• Producer, live-ops | 20+ internal (Saigon), co-dev with Gameloft Barcelona</p>
+                    <p>• Cross-Studio Live-Ops Ownership: Own the live-ops content roadmap and release cadence across distributed timezones, aligning Saigon production teams with Barcelona core development to eliminate handoff bottlenecks</p>
+                    <p>• Data-Informed Event Prioritization: Leveraged player analytics and competitor benchmarking to prioritize the Bugatti live event, driving ~20% total player event participation</p>
+                    <p>• +3M downloads on Steam</p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/thequarry.png" alt="The Quarry" class="node-card-img">
                 <div class="node-card-text">
-                    <p><strong>THE QUARRY </strong>(2021 - 2022, Supermassive Games, Unreal) | PS4/PS5, Xbox One/Series, PC | AAA narrative horror<br>
-                    <span>• Producer (AAA co-dev), art pipeline delivery | 10-person Tech Art and 3D Character team<br>
-                    • AAA Pipeline & Risk Mitigation: Directed end-to-end 3D character and tech art delivery; established strict Perforce verification and early console memory profiling that kept 95% of assets within 2 feedback rounds<br>
-                    • +1M downloads<br>
-                    • <a href="https://www.youtube.com/watch?v=d8S-DIPVSVc&t=1374s" target="_blank" rel="noopener noreferrer">Credit Scene</a></span></p>
+                    <p><strong>THE QUARRY </strong>(2021 - 2022, Supermassive Games, Unreal) | PS4/PS5, Xbox One/Series, PC | AAA narrative horror</p>
+                    <p>• Producer (AAA co-dev), art pipeline delivery | 10-person Tech Art and 3D Character team</p>
+                    <p>• AAA Pipeline & Risk Mitigation: Directed end-to-end 3D character and tech art delivery; established strict Perforce verification and early console memory profiling that kept 95% of assets within 2 feedback rounds</p>
+                    <p>• +1M downloads</p>
+                    <p>• <a href="https://www.youtube.com/watch?v=d8S-DIPVSVc&t=1374s" target="_blank" rel="noopener noreferrer">Credit Scene</a></p>
+                </div>
+            </div>
+            <div class="node-card" style="display: block;">
+                <div class="node-card-text" style="margin-bottom: 8px;">
+                    <p style="margin: 0 !important;"><strong>Additional Axie Infinity IP Releases & Initiatives</strong>:</p>
+                </div>
+                <div class="game-grid-4col">
+                    <div class="game-item">
+                        <img src="../assets/document/axie_goldenroad.png" alt="Axie Golden Road">
+                        <div class="game-info">
+                            <strong>Axie Golden Road</strong>
+                            <ul>
+                                <li>Mobile Spin-based / Slot machine</li>
+                                <li>+30K downloads</li>
+                                <li><a href="https://play.google.com/store/apps/details?id=com.skymavis.goldenroad&hl=en" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="../assets/document/axie_raylights.png" alt="Axie Infinity: Raylights">
+                        <div class="game-info">
+                            <strong>Axie Infinity: Raylights</strong>
+                            <ul>
+                                <li>Web-based Simulation & Crafting</li>
+                                <li>+40K downloads</li>
+                                <li><a href="https://hub.skymavis.com/games/raylights" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="../assets/document/axie_defenders.png" alt="Defenders of Lunacian Land">
+                        <div class="game-info">
+                            <strong>Defenders of Lunacian Land</strong>
+                            <ul>
+                                <li>Survival Action, Roguelite</li>
+                                <li>+40K downloads</li>
+                                <li><a href="https://hub.skymavis.com/games/doll" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="../assets/document/axie_champions.png" alt="Axie Champions">
+                        <div class="game-info">
+                            <strong>Axie Champions</strong>
+                            <ul>
+                                <li>Match-3 puzzle RPG</li>
+                                <li>+30K downloads</li>
+                                <li><a href="https://hub.skymavis.com/games/axie-champions" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="../assets/document/axie_quest.png" alt="Axie Quest">
+                        <div class="game-info">
+                            <strong>Axie Quest</strong>
+                            <ul>
+                                <li>Match-3 puzzle RPG</li>
+                                <li>+20K downloads</li>
+                                <li><a href="https://hub.skymavis.com/games/axie-quest" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="../assets/document/axie_pals.png" alt="Axie Pals Chrome Extension">
+                        <div class="game-info">
+                            <strong>Axie Pals Chrome Extension</strong>
+                            <ul>
+                                <li>Virtual Pet, Casual Simulation</li>
+                                <li>+20K downloads</li>
+                                <li><a href="https://blog.axieinfinity.com/p/axiepals" target="_blank" rel="noopener noreferrer">Release Article</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="../assets/document/axie_culinarywars.png" alt="Axie Infinity: Culinary Wars">
+                        <div class="game-info">
+                            <strong>Axie Infinity: Culinary Wars</strong>
+                            <ul>
+                                <li>Multiplayer Time-management & Simulation</li>
+                                <li>+5K downloads</li>
+                                <li><a href="https://hub.skymavis.com/games/culinary-war" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a> | <a href="https://youtu.be/JI781Q3P-fo" target="_blank" rel="noopener noreferrer">Youtube</a></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="node-card" style="display: block;">
@@ -619,22 +704,46 @@ function setupNodeModals() {
                 <div class="game-grid-4col">
                     <div class="game-item">
                         <img src="../assets/document/core.png" alt="CORE by Manticore Games">
-                        <span>CORE (Manticore Games, UGC game platform)<br>
-                        <a href="https://www.artstation.com/artwork/zO21QQ" target="_blank" rel="noopener noreferrer">Artstation Showcase</a></span>
+                        <div class="game-info">
+                            <strong>CORE</strong>
+                            <ul>
+                                <li>Publisher: Manticore Games</li>
+                                <li>UGC game platform</li>
+                                <li><a href="https://www.artstation.com/artwork/zO21QQ" target="_blank" rel="noopener noreferrer">Artstation Showcase</a></li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="game-item">
                         <img src="../assets/document/xcomlegends.png" alt="XCOM LEGENDS by Chimera Games">
-                        <span>XCOM Legends (Chimera Games, turn-based tactics RPG)</span>
+                        <div class="game-info">
+                            <strong>XCOM Legends</strong>
+                            <ul>
+                                <li>Publisher: Chimera Games</li>
+                                <li>Turn-based tactics RPG</li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="game-item">
                         <img src="../assets/document/clashofbeasts.png" alt="CLASH OF BEAST by Ubisoft">
-                        <span>Clash of Beasts (Ubisoft)<br>
-                        <a href="https://play.google.com/store/apps/details?id=com.ubisoft.clash.of.war.strategy.rpg.pvp.raid&hl=vi" target="_blank" rel="noopener noreferrer">Google Play</a> | +500k downloads</span>
+                        <div class="game-info">
+                            <strong>Clash of Beasts</strong>
+                            <ul>
+                                <li>Publisher: Ubisoft</li>
+                                <li>+500K downloads</li>
+                                <li><a href="https://play.google.com/store/apps/details?id=com.ubisoft.clash.of.war.strategy.rpg.pvp.raid&hl=vi" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="game-item">
                         <img src="../assets/document/century.png" alt="CENTURY: AGE OF ASHES by Playwing LTD">
-                        <span>Century: Age of Ashes (Playwing, multiplayer dragon combat)<br>
-                        +500K downloads all platforms</span>
+                        <div class="game-info">
+                            <strong>Century: Age of Ashes</strong>
+                            <ul>
+                                <li>Publisher: Playwing</li>
+                                <li>Multiplayer dragon combat</li>
+                                <li>+500K downloads all platforms</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -716,7 +825,7 @@ While I’ve made clean, traditional portfolios before, I decided it was time to
                 <img src="../assets/document/bong_thumbnail.png" alt="Bông Thumbnail" class="node-card-img">
                 <div class="node-card-text">
                     <p>Meet Bông, my 5-year-old tiny cotton ball! She is a Bichon Frise and Shih Tzu mix and a content creator that has +10k follower on TikTok (account run by her mama lol).</p>
-                    <p>You can check her out at: <a href="https://www.tiktok.com/@conbongbao" target="_blank" rel="noopener noreferrer" style="color: #4af; text-decoration: underline; word-break: break-all;">https://www.tiktok.com/@conbongbao</a>.</p>
+                    <p>You can check her out at: <a href="https://www.tiktok.com/@conbongbao" target="_blank" rel="noopener noreferrer" style="color: #ffd700; text-decoration: underline; word-break: break-all;">https://www.tiktok.com/@conbongbao</a>.</p>
                     <p>Please drop a follow if you think she's cute! Thank you!</p>
                 </div>
             </div>
