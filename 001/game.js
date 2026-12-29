@@ -542,7 +542,7 @@ function setupNodeModals() {
             <div class="node-card">
                 <img src="../assets/document/asphaltlegends.png" alt="Asphalt Legends Unite" class="node-card-img">
                 <div class="node-card-text">
-                    <p>• <strong>ASPHALT LEGENDS </strong>(2026 - Present, Unreal) | PS4/PS5, Xbox One/Series, Switch, PC, Mobile<br>
+                    <p>• <strong>ASPHALT LEGENDS </strong>(2026 - Present, proprietary engine) | PS4/PS5, Xbox One/Series, Switch, PC, Mobile<br>
                     <em>PRODUCER, live-ops | 20+ internal (Saigon), co-dev with Gameloft Barcelona</em></p>
                 </div>
             </div>

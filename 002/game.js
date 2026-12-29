@@ -483,7 +483,7 @@ function setupNodeModals() {
         <h2>WORK EXPERIENCE</h2>
         <div class="modal-scroll-body">
             <p><strong>SENIOR PROJECT MANAGER, Live-Ops Production</strong> | 04/2026 – Present<br>
-            <span>Gameloft - Global mobile and console game publisher</em></p>
+            <span>Gameloft - Global mobile and console game publisher</span></p>
             <p>• Own the live-ops roadmap for Asphalt Legends, coordinating content and art delivery between Saigon and Barcelona to keep a high-frequency release cadence.</p>
             <p>• Combine Looker telemetry, SensorTower competitor benchmarks and player research to prioritize events and content.</p>
             <p>• Standardized Agile/Jira workflows and cross-studio dependency tracking to remove time-zone handoff bottlenecks.</p>
@@ -493,7 +493,7 @@ function setupNodeModals() {
             </div>
             <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
             <p><strong>LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
-            <span>Sky Mavis - Vietnam’s Tech Unicorn & Creator of Axie Infinity Games</em></p>
+            <span>Sky Mavis - Vietnam’s Tech Unicorn & Creator of Axie Infinity Games</span></p>
             <p>• Led and mentored 2 associate producers, and aligned discipline leads across Design, Art and Engineering, on a 35-person Homeland team.</p>
             <p>• Shaped core player experience and product vision alongside Design and Executives leads - defining target audiences, value propositions, and go-to-market positioning to balance player engagement with commercial goals. </p>
             <p>• Produced Axie Infinity: Homeland from pre-production through Early Access to a simultaneous global 1.0 launch, then produced 4 major post-launch content updates informed by telemetry; coordinated QA, localization and audio vendors.</p>
@@ -508,7 +508,7 @@ function setupNodeModals() {
             </div>
             <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
             <p><strong>PRODUCER</strong> | 01/2019 – 05/2022<br>
-            <span>Sparx - A Virtuos Studio - AAA co-development studio </em></p>
+            <span>Sparx - A Virtuos Studio - AAA co-development studio </span></p>
             <p>• Managed end-to-end external art pipeline delivery (concept, 3D character, animation, VFX, tech art) for 5+ AAA titles across US, European, and APAC clients, including The Quarry, CORE, XCOM Legends, Clash of Beasts, and Century: Age of Ashes.</p>
             <p>• Directed 30+ artists and leads across up to 3 concurrent AAA projects, forecasting headcount and capacity against overlapping milestones to achieve 90%+ on-time delivery.</p>
             <p>• Led client-facing milestone reviews: defined acceptance criteria, verified builds in Perforce, flagged console memory risks early, and kept 95% of assets within an average of 2 feedback rounds.</p>
@@ -547,7 +547,6 @@ function setupNodeModals() {
                     <span>• Producer, roadmap through 1.0 launch | 25+ internal, 2 co-dev studios (animation, audio)<br>
                     • End-to-End Delivery: Drove full-lifecycle production from pre-production through 1.0 launch and live operations up to Official Season 13<br>
                     • Product & Systems Iteration: Analyzed player feedback and telemetry to identify bottlenecks in early crafting progression; collaborated with Design to rebalance crafting recipes, improving D7 retention by 5%<br>
-                    • End-to-End Delivery: Drove full-lifecycle production from pre-production through 1.0 launch and live operations up to Official Season 13<br>
                     • <a href="https://apps.apple.com/id/app/axie-infinity-origins/id6445878116" target="_blank" rel="noopener noreferrer">App Store</a> | <a href="https://play.google.com/store/apps/details?id=com.axieinfinity.mystic&hl=en" target="_blank" rel="noopener noreferrer">Google Play</a> | <a href="https://hub.skymavis.com/games/origins?from=%2Fgames&name=Browse+Games&filter=q%253Dorigins" target="_blank" rel="noopener noreferrer">Mavis Hub Link</a> | +2M users all time</span></p>
                 </div>
             </div>
@@ -557,13 +556,13 @@ function setupNodeModals() {
                     <p><strong>DUET MONSTERS </strong>(2024, Unity) | PC, Mobile | Rhythm game, licensed IP<br>
                     <span>• External Development Producer, co-dev production | Co-dev oversight, SOW negotiation with Legal/BizDev<br>
                     • Commercial & IP Governance: Negotiated 6-month SOWs, milestone payment structures, and IP compliance guidelines with Legal/BizDev, reducing external asset budget by 8% while maintaining strict IP quality standards<br>
-                    • <a href="https://blog.axieinfinity.com/p/duet-monsters-is-live" target="_blank" rel="noopener noreferrer">Release Article</a> | +200k downloads all plattforms</span></p>
+                    • <a href="https://blog.axieinfinity.com/p/duet-monsters-is-live" target="_blank" rel="noopener noreferrer">Release Article</a> | +200k downloads all platforms</span></p>
                 </div>
             </div>
             <div class="node-card">
                 <img src="../assets/document/asphaltlegends.png" alt="Asphalt Legends Unite" class="node-card-img">
                 <div class="node-card-text">
-                    <p><strong>ASPHALT LEGENDS </strong>(2026 - Present, Unreal) | PS4/PS5, Xbox One/Series, Switch, PC, Mobile | Arcade racing, live service<br>
+                    <p><strong>ASPHALT LEGENDS </strong>(2026 - Present, proprietary engine) | PS4/PS5, Xbox One/Series, Switch, PC, Mobile | Arcade racing, live service<br>
                     <span>• Producer, live-ops | 20+ internal (Saigon), co-dev with Gameloft Barcelona<br>
                     • Cross-Studio Live-Ops Ownership: Own the live-ops content roadmap and release cadence across distributed timezones, aligning Saigon production teams with Barcelona core development to eliminate handoff bottlenecks<br>
                     • Data-Informed Event Prioritization: Leveraged player analytics and competitor benchmarking to prioritize the Bugatti live event, driving ~20% total player event participation<br>
