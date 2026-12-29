@@ -285,6 +285,9 @@ button:hover .key-hint {
     color: #222;
 }
 
+/* Key facts inside popup text, same gold as the modal h2 */
+.hl { color: #ffd700; }
+
 #tutorial-popup {
     position: absolute; bottom: 50px; background-color: rgba(0, 0, 0, 0.8);
     border: 2px dashed #fff; padding: 20px; text-align: center;

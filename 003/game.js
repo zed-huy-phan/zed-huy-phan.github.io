@@ -461,14 +461,18 @@ function setupNodeModals() {
         <div class="tab-tutorial-hint">💡 TIP: Press ◄ / ► Arrow Keys or Tap Tabs to Switch</div>
         <div class="edu-tabs-header">
             <button class="edu-tab-btn active" id="tab-btn-1">SKILLS & EXPERTISE</button>
-            <button class="edu-tab-btn" id="tab-btn-2">EDUCATION & CERTIFICATION</button>
+            <button class="edu-tab-btn" id="tab-btn-2">EDUCATION & CERTIFICATIONS</button>
         </div>
         <div class="modal-scroll-body">
             <div id="edu-tab-content-1">
-                <p>• <strong>PRODUCTION:</strong> Agile/Scrum/Kanban, roadmapping, milestone and capacity planning, risk and dependency management, GDD and production documentation, budget ownership.</p>
+                <p>• <strong>PRODUCTION & DELIVERY:</strong> Agile (Scrum, Kanban), Waterfall, Milestone & Release Planning, Scope & Change Control, Estimation, Risk & Issue Management, Capacity Planning, Live-Ops Delivery</p>
+                <p>• <strong>PARTNERS & BUSINESS:</strong> External Vendor & 3P Co-dev Coordination, Handoff Management, Quality Gates & Milestone Review, Resource Allocation, SOW Scoping (Delivery & Timeline), Stakeholder Management</p>
                 <p>• <strong>PRODUCT & DATA:</strong> Looker, SensorTower, funnel and retention analysis, DAU/MAU, ARPU, LTV, playtest and feedback analysis, competitor research.</p>
-                <p>• <strong>PARTNERS & LEADERSHIP:</strong> Remote/Async Team Leadership, Co-dev and vendor management, SOW negotiation, cross-discipline coordination, mentoring producers, executive reporting.</p>
-                <p>• <strong>TOOLS & ENGINES:</strong> Jira, Confluence, Notion, Miro, Figma, Perforce, Unity, Unreal Engine</p>
+                <p>• <strong>PLATFORMS:</strong> PC, Console (PS4/PS5, Xbox, Switch), Mobile, Live Service</p>
+                <p>• <strong>GAME TYPES:</strong> Hyper-casual, Mid-core, AA, AAA | Live Service, Early Access, Cross-Platform, Multiplayer</p>
+                <p>• <strong>LEADERSHIP & STAKEHOLDERS:</strong> Single Point of Coordination, Executive & Daily/Weekly Reporting, Stakeholder Negotiation, Remote/Async & Cross-Timezone Collaboration, Mentoring</p>
+                <p>• <strong>TOOLS (Hands-on):</strong> Jira, Confluence, Notion, Airtable, Miro, Figma, Shotgun, Dropbox</p>
+                <p>• <strong>TECHNICAL FAMILIARITY:</strong> Game Production & SDLC, Unity, Unreal Engine, Git, Perforce</p>
             </div>
             <div id="edu-tab-content-2" style="display: none;">
                 <p>• <strong>Bachelor of Engineering, Logistics & Supply Chain Management</strong> | Vietnam National University - HCM IU</p>
@@ -515,46 +519,59 @@ function setupNodeModals() {
     forceUpdateModalContent('modal-work', `
         <h2>WORK EXPERIENCE</h2>
         <div class="modal-scroll-body">
-            <p><strong>SENIOR PROJECT MANAGER, Live-Ops Production</strong> | 04/2026 – Present<br>
-            <span>Gameloft - Global mobile and console game publisher</span></p>
-            <p>• Own the live-ops roadmap for Asphalt Legends, coordinating content and art delivery between Saigon and Barcelona to keep a high-frequency release cadence.</p>
+            <p class="exp-head"><strong class="exp-title">SENIOR PROJECT MANAGER, Live-Ops Production</strong> | 04/2026 – Present<br>
+            <span class="exp-company">Gameloft</span> | global mobile and console game publisher | Hybrid</p>
+            <p>• Own end-to-end live-ops roadmap delivery for Asphalt Legends across Saigon and Barcelona studios, partnering with Design, Art, and Engineering to produce and integrate new in-game assets (cosmetics, promotional content) on schedule.</p>
+            <p>• Coordinate cross-functional squads via Agile/Jira workflows; run daily tracking and dependency management across both studios to keep the board accurate and eliminate timezone handoff delays.</p>
+            <p>• Control scope and change requests before commitment, assessing timeline/effort impacts; delivering daily updates and weekly status reports to studio leadership.</p>
+            <p>• Support discipline leads in owning feature delivery, testing and clearing daily blockers.</p>
             <p>• Combine Looker telemetry, SensorTower competitor benchmarks and player research to prioritize events and content.</p>
-            <p>• Standardized Agile/Jira workflows and cross-studio dependency tracking to remove time-zone handoff bottlenecks.</p>
-            <p>• Report weekly to studio leadership on milestone health, resourcing and delivery risks.</p>
             <div class="modal-gallery">
                 <img src="../assets/document/gameloft_1.png" alt="Gameloft Showcase">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
-            <span>Sky Mavis - Vietnam’s Tech Unicorn & Creator of Axie Infinity Games</span></p>
-            <p>• Led and mentored 2 associate producers, and aligned discipline leads across Design, Art and Engineering, on a 35-person Homeland team.</p>
-            <p>• Shaped core player experience and product vision alongside Design and Executives leads - defining target audiences, value propositions, and go-to-market positioning to balance player engagement with commercial goals. </p>
-            <p>• Produced Axie Infinity: Homeland from pre-production through Early Access to a simultaneous global 1.0 launch, then produced 4 major post-launch content updates informed by telemetry; coordinated QA, localization and audio vendors.</p>
-            <p>• Co-built the 12-month production roadmap for Axie Infinity: Origins through 1.0 launch and scoped requirements for 2 co-dev studios (animation, audio). </p>
-            <p>• Vetted work-for-hire art vendors for Duet Monsters and Origins; negotiated 6-month SOWs (scope, rates, payment terms) with Legal/BizDev and saved 8% on asset budget. </p>
-            <p>• Reworked sprint planning for multiple concurrent projects during rapid studio growth; main contact between dev teams and senior business stakeholders. </p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-title">LEAD PROJECT MANAGER | PRODUCER</strong> | 05/2022 – 11/2025<br>
+            <span class="exp-company">Sky Mavis</span> | developer of Axie Infinity | Hybrid</p>
+            <p>• Led a PM team, including 2 junior PMs, overseeing end-to-end delivery for a portfolio of 10+ game products and initiatives under the Axie Infinity IP, spanning a 35-person in-house, cross-functional team (Design, 2D Art, 3D, Animation & Rigging, VFX & Tech Art, Unity Engineering, QA).</p>
+            <p>• Directly owned 2 flagship titles - Axie Infinity: Homeland (pre-production through global 1.0 launch and 4 major post-launch updates) and Axie Infinity: Origins (12-month roadmap through 1.0 launch) - while mentoring junior PMs to execute smaller titles, features, and promotional assets under the IP on schedule.</p>
+            <p>• Managed concurrent multi-project sprints using Agile/Scrum workflows, owning scope and change control, balancing shared in-house capacity, and keeping delivery plans and dependencies visible during rapid studio growth.</p>
+            <p>• Coordinated external dependencies and shared services (3P co-dev studios for animation/audio, QA, localization, and audio vendors), owning requests from scoping to milestone acceptance to keep cross-team handoffs on track.</p>
+            <p>• Served as the single point of contact between dev teams, leadership and external partners, translating production risks into clear recovery options; also vetted art vendors and negotiated 6-month SOWs with Legal/BizDev, saving 8% on asset budget (Duet Monsters project).</p>
             <div class="modal-gallery">
                 <img src="../assets/document/skymavis_1.png" alt="Sky Mavis Showcase 1">
                 <img src="../assets/document/skymavis_2.png" alt="Sky Mavis Showcase 2">
                 <img src="../assets/document/skymavis_3.png" alt="Sky Mavis Showcase 3">
                 <img src="../assets/document/skymavis_4.png" alt="Sky Mavis Showcase 4">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>PRODUCER</strong> | 01/2019 – 05/2022<br>
-            <span>Sparx - A Virtuos Studio - AAA co-development studio </span></p>
-            <p>• Managed end-to-end external art pipeline delivery (concept, 3D character, animation, VFX, tech art) for 5+ AAA titles across US, European, and APAC clients, including The Quarry, CORE, XCOM Legends, Clash of Beasts, and Century: Age of Ashes.</p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-title">PRODUCER</strong> | 01/2019 – 05/2022<br>
+            <span class="exp-company">Sparx, a Virtuos Studio</span> | AAA co-development studio | Hybrid</p>
+            <p>• Managed Waterfall and milestone-driven art pipeline delivery for external AAA clients, including The Quarry (Supermassive Games), CORE (Manticore Games), XCOM Legends (Chimera Games), Clash of Beasts (Ubisoft) and Century: Age of Ashes (Playwing).</p>
+            <p>• Coordinated cross-functional production teams (3D Modeling, Rigging & Animation, Tech Art / Unreal Engine 4) from asset kickoff through final integration, managing handoffs to eliminate bottlenecks.</p>
+            <p>• Collaborated with discipline leads on estimation and headcount forecasting against client milestones; monitored scope change by negotiating schedule and effort impacts prior to accepting changes.</p>
+            <p>• Owned client deliveries - verifying updates across version-control and delivery platforms, managing feedback loops with discipline leads for timely fixes, and flagging technical blockers (e.g., UE4 integration, console memory limits) early for non-technical stakeholders.</p>
             <p>• Directed 30+ artists and leads across up to 3 concurrent AAA projects, forecasting headcount and capacity against overlapping milestones to achieve 90%+ on-time delivery.</p>
             <p>• Led client-facing milestone reviews: defined acceptance criteria, verified builds in Perforce, flagged console memory risks early, and kept 95% of assets within an average of 2 feedback rounds.</p>
-            <p>• Built automated tracking pipelines syncing Jira and Notion data to Excel via scripts and APIs to monitor estimated vs. actual asset costs, cutting client feedback wait times and artist idle time.</p>
             <p>• Achieved "Best Performing Producer Award" of 2021.</p>
             <div class="modal-gallery">
                 <img src="../assets/document/sparx_1.png" alt="Sparx Showcase 1">
                 <img src="../assets/document/sparx_2.png" alt="Sparx Showcase 2">
                 <img src="../assets/document/sparx_3.png" alt="Sparx Showcase 3">
             </div>
-            <hr style="border: 0; border-top: 1px solid #444; margin: 12px 0;">
-            <p><strong>Early career (non-game project management)</strong><br>
-            <strong>LG Corp, PROJECT MANAGER</strong> (02/2018 – 01/2019) | <strong>Vegetexco, PROJECT COORDINATOR</strong> (01/2017 – 12/2017)</p>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-company">ADDITIONAL / CONTRACT EXPERIENCE</strong></p>
+            <p class="exp-head"><strong class="exp-title">PRODUCER</strong> | 09/2025 – 11/2025<br>
+            <span class="exp-company">Seedworld Studios</span> | survival game developer (Unreal Engine 5) | Remote</p>
+            <p>• Set up workflows and coordinated production delivery between Design, 3D Art and Tech Art to speed up UE5 integration in a 3-month engagement.</p>
+            <p>• Drove production sprints to a public playtest build on Epic Games Store before the studio closed due to funding.</p>
+            <div class="modal-gallery">
+                <img src="../assets/document/seedworld_1.png" alt="Seedworld Showcase 1" loading="lazy">
+                <img src="../assets/document/seedworld_2.gif" alt="Seedworld Showcase 2" loading="lazy">
+            </div>
+            <hr class="exp-divider">
+            <p class="exp-head"><strong class="exp-company">EARLY CAREER</strong> (non-game project management)</p>
+            <p>• <strong class="exp-title">PROJECT MANAGER</strong> | <span class="exp-company">LG Corp</span> (02/2018 – 01/2019)</p>
+            <p>• <strong class="exp-title">PROJECT COORDINATOR</strong> | <span class="exp-company">Vegetexco</span> (01/2017 – 12/2017)</p>
         </div>
         <button class="btn-close">Close / [ESC]</button>
     `);
@@ -701,7 +718,7 @@ While I’ve made clean, traditional portfolios before, I decided it was time to
         <h2>PROFESSIONAL SUMMARY</h2>
         <div class="modal-scroll-body">
             <p>Hello, I am Zed, welcome to my personal portfolio!</p>
-            <p>I am a Senior Game Producer with 7+ years of hands-on experience shipping and scaling PC, console, and mobile games across multiple genres. Specializes in 0-to-1 product development - translating early game concepts into cohesive player experiences through iterative playtesting, data-informed decision-making, and tight cross-functional alignment. Strong background in co-development governance, studio pipeline architecture, and post-launch live operations.</p>
+            <p>I am a Senior Game Producer / Project Manager with 7+ years of experience driving end-to-end delivery for cross-functional game teams (Design, Engineering, Art, QA) across PC, console, and mobile titles. Proven track record in holding scope and schedules, enforcing Agile/Scrum, Kanban, and Waterfall workflows, keeping Jira boards as a single source of truth, and managing cross-team dependencies through 1.0 launches and live-ops. Experienced in stakeholder reporting, early risk escalation, and translating technical blockers into clear recovery options.</p>
             <p>Feel free to go around and interact with the items in the room to learn more about me :)</p>
             <p>Hope you enjoy it!</p>
         </div>
@@ -750,7 +767,9 @@ While I’ve made clean, traditional portfolios before, I decided it was time to
         </div>
         <div class="modal-scroll-body">
             <div id="sport-tab-content-1">
-                <p>Basketball has been a core pillar of my life since the age of 8. Moving from school leagues to founding and leading corporate teams, the court has always been my laboratory for discipline, high-speed execution, and situational leadership. To me, basketball is far more than a sport - it is a continuous masterclass in spatial awareness, adaptive tactics under pressure, and building seamless team synergy. The deep, lasting camaraderie built over a decade on the court directly shapes how I lead cross-functional game development teams today: with high trust, clear communication, and relentless drive.</p>
+                <p>Basketball has been a core pillar of my life since the age of 8. Moving from school leagues to founding and leading corporate teams, the court has always been my laboratory for discipline, high-speed execution, and situational leadership.</p>
+                <p>To me, basketball is far more than a sport - it is a continuous masterclass in spatial awareness, adaptive tactics under pressure, and building seamless team synergy.</p>
+                <p>The deep, lasting camaraderie built over a decade on the court directly shapes how I lead cross-functional game development teams today: with high trust, clear communication, and relentless drive.</p>
                 <div class="modal-gallery">
                     <img src="../assets/document/basketball_1.png" alt="Basketball 1">
                     <img src="../assets/document/basketball_2.png" alt="Basketball 2">
@@ -762,12 +781,12 @@ While I’ve made clean, traditional portfolios before, I decided it was time to
                 <div class="node-card">
                     <img src="../assets/document/zoomarc.png" alt="Zoomarc Thumbnail" class="node-card-img">
                     <div class="node-card-text">
-                        <p><strong>ZOOMARC</strong> - Custom Basketball Apparel</p>
+                        <p><strong class="hl">ZOOMARC</strong> - Custom Basketball Apparel</p>
                         <p><a href="https://www.instagram.com/zoomarc" target="_blank" rel="noopener noreferrer" style="color: #ffcc00; text-decoration: underline;">[Link to IG Page]</a></p>
                     </div>
                 </div>
-                <p>Driven by a passion for basketball culture and self-expression, I co-founded a specialized custom sublimation-printed apparel brand during my senior year of university alongside my then-girlfriend (now my wife and long-term creative business partner). We built the business end-to-end: handling raw material sourcing, operating heat-transfer machinery, managing inventory, directing product shoots, and driving direct-to-consumer digital marketing.</p>
-                <p>Over its run, we built an organic community of over 800+ players and delivered 1000+ custom units, and maintained a ~25% repeat customer rate. Managing this venture provided invaluable real-world grounding in unit economics, budget allocation, customer empathy, and operational resilience. While I strategically sunsetted the business in 2021 to dedicate our full focus to scaling careers in game production, this experience laid the foundational business mindset that drives my project leadership today.</p>
+                <p>Driven by a passion for basketball culture and self-expression, I co-founded a specialized <span class="hl">custom sublimation-printed apparel brand</span> during my senior year of university alongside my then-girlfriend (now my wife and long-term creative business partner). We built the business end-to-end: handling <span class="hl">raw material sourcing</span>, operating <span class="hl">heat-transfer machinery</span>, <span class="hl">managing inventory</span>, directing <span class="hl">product shoots</span>, and driving <span class="hl">direct-to-consumer digital marketing</span>.</p>
+                <p>Over its run, we built an organic community of over <span class="hl">800+ players</span> and delivered <span class="hl">1000+ custom units</span>, and maintained a <span class="hl">~25% repeat customer rate</span>. Managing this venture provided invaluable real-world grounding in unit economics, budget allocation, customer empathy, and operational resilience. While I strategically sunsetted the business in 2021 to dedicate our full focus to scaling careers in game production, this experience laid the foundational business mindset that drives my project leadership today.</p>
             </div>
         </div>
         <button class="btn-close">Close / [ESC]</button>

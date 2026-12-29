@@ -750,7 +750,9 @@ While I’ve made clean, traditional portfolios before, I decided it was time to
         </div>
         <div class="modal-scroll-body">
             <div id="sport-tab-content-1">
-                <p>Basketball has been a core pillar of my life since the age of 8. Moving from school leagues to founding and leading corporate teams, the court has always been my laboratory for discipline, high-speed execution, and situational leadership. To me, basketball is far more than a sport - it is a continuous masterclass in spatial awareness, adaptive tactics under pressure, and building seamless team synergy. The deep, lasting camaraderie built over a decade on the court directly shapes how I lead cross-functional game development teams today: with high trust, clear communication, and relentless drive.</p>
+                <p>Basketball has been a core pillar of my life since the age of 8. Moving from school leagues to founding and leading corporate teams, the court has always been my laboratory for discipline, high-speed execution, and situational leadership.</p>
+                <p>To me, basketball is far more than a sport - it is a continuous masterclass in spatial awareness, adaptive tactics under pressure, and building seamless team synergy.</p>
+                <p>The deep, lasting camaraderie built over a decade on the court directly shapes how I lead cross-functional game development teams today: with high trust, clear communication, and relentless drive.</p>
                 <div class="modal-gallery">
                     <img src="../assets/document/basketball_1.png" alt="Basketball 1">
                     <img src="../assets/document/basketball_2.png" alt="Basketball 2">
@@ -762,12 +764,12 @@ While I’ve made clean, traditional portfolios before, I decided it was time to
                 <div class="node-card">
                     <img src="../assets/document/zoomarc.png" alt="Zoomarc Thumbnail" class="node-card-img">
                     <div class="node-card-text">
-                        <p><strong>ZOOMARC</strong> - Custom Basketball Apparel</p>
+                        <p><strong class="hl">ZOOMARC</strong> - Custom Basketball Apparel</p>
                         <p><a href="https://www.instagram.com/zoomarc" target="_blank" rel="noopener noreferrer" style="color: #ffcc00; text-decoration: underline;">[Link to IG Page]</a></p>
                     </div>
                 </div>
-                <p>Driven by a passion for basketball culture and self-expression, I co-founded a specialized custom sublimation-printed apparel brand during my senior year of university alongside my then-girlfriend (now my wife and long-term creative business partner). We built the business end-to-end: handling raw material sourcing, operating heat-transfer machinery, managing inventory, directing product shoots, and driving direct-to-consumer digital marketing.</p>
-                <p>Over its run, we built an organic community of over 800+ players and delivered 1000+ custom units, and maintained a ~25% repeat customer rate. Managing this venture provided invaluable real-world grounding in unit economics, budget allocation, customer empathy, and operational resilience. While I strategically sunsetted the business in 2021 to dedicate our full focus to scaling careers in game production, this experience laid the foundational business mindset that drives my project leadership today.</p>
+                <p>Driven by a passion for basketball culture and self-expression, I co-founded a specialized <span class="hl">custom sublimation-printed apparel brand</span> during my senior year of university alongside my then-girlfriend (now my wife and long-term creative business partner). We built the business end-to-end: handling <span class="hl">raw material sourcing</span>, operating <span class="hl">heat-transfer machinery</span>, <span class="hl">managing inventory</span>, directing <span class="hl">product shoots</span>, and driving <span class="hl">direct-to-consumer digital marketing</span>.</p>
+                <p>Over its run, we built an organic community of over <span class="hl">800+ players</span> and delivered <span class="hl">1000+ custom units</span>, and maintained a <span class="hl">~25% repeat customer rate</span>. Managing this venture provided invaluable real-world grounding in unit economics, budget allocation, customer empathy, and operational resilience. While I strategically sunsetted the business in 2021 to dedicate our full focus to scaling careers in game production, this experience laid the foundational business mindset that drives my project leadership today.</p>
             </div>
         </div>
         <button class="btn-close">Close / [ESC]</button>

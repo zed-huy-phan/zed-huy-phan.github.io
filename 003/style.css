@@ -285,6 +285,14 @@ button:hover .key-hint {
     color: #222;
 }
 
+/* Work Experience headings. The pixel font has no real bold, so color separates them from the body text */
+.exp-title { color: #ffd700; } /* Same gold as the modal h2 */
+.exp-company { color: #ffe9a0; }
+.exp-divider { border: 0; border-top: 1px solid #777; margin: 22px 0; }
+
+/* Key facts inside popup text, same gold as the modal h2 */
+.hl { color: #ffd700; }
+
 #tutorial-popup {
     position: absolute; bottom: 50px; background-color: rgba(0, 0, 0, 0.8);
     border: 2px dashed #fff; padding: 20px; text-align: center;
